@@ -1,34 +1,62 @@
-# CampusFix · F24-BSAI-0031
+# CampusFix | Campus IT Help Desk
 
-## Windows par chalana
+**CS3633 · Web Programming Finalterm Lab · F24-BSAI-A-0031**
 
-1. ZIP ko Extract All karein. VS Code → File → Open Folder se woh folder kholein jahan manage.py hai.
-2. Python 3.12, PostgreSQL server aur pgAdmin installed hon. Server localhost port 5432 par running ho. Pehli baar internet chahiye. Git history ke liye Git for Windows install ho.
-3. VS Code terminal mein `.\START.cmd` chalayein. Ye .venv banata hai, dependencies install karta hai aur PostgreSQL ke postgres user ka password mangta hai. Typing screen par nazar nahi aayegi. Custom port ke liye PowerShell mein pehle `$env:PGPORT="5433"` set karein agar aapka port 5433 hai.
-4. Script campusfix database banati hai agar missing ho. Existing campusfix database par bhi migrations chalengi. Is liye dedicated lab database use karein. Pehli dafa admin username admin rakhein, email blank chhor sakti hain aur apna strong password do baar dein. Demo records Django admin forms se add honge. Existing categories, tickets ya demo usernames hon to seed skip hoga.
-5. Chrome mein http://127.0.0.1:8000/ kholein. Admin ke liye http://127.0.0.1:8000/admin/ use karein. Terminal khula rakhein. Ctrl+C se stop aur START.cmd se restart. VS Code mein Python Select Interpreter se .venv/Scripts/python.exe choose karein.
-6. Demo users student1 aur staff1 ka password Lab!Desk8426 hai. Dono normal accounts hain. Local practice only. Public server par ye passwords aur DEBUG settings use na karein. Restart par secret key badalne se dobara login karna hoga.
+CampusFix gives students and staff one place to report IT problems, from a missing mouse to a campus Wi-Fi outage. Signed-in users can read every ticket. Only the person who reported a ticket can edit it through the help desk.
 
-## Sir ko demo
+## Screenshots
 
-- student1 se login. New Ticket mein PC likhein, baqi fields fill karke Save karein. Error dikhayein. Title ko Lab PC offline kar ke Save karein. Detail par reporter automatic hai. Edit kar ke URL copy karein.
-- Logout karein. staff1 se login kar ke wohi ticket kholein. Edit hidden hai. Copied edit URL paste karne par 403 milega. Apne projector ticket ko edit kar sakti hain.
-- Admin mein Tickets, Categories aur Users kholein. Manual addition ke liye Categories → Add, phir Tickets → Add mein reporter aur category select karein. User ke liye Users → Add user, staff status unchecked rakhein.
-- pgAdmin → Servers → PostgreSQL → Databases → campusfix → Schemas → public → Tables. Refresh karein. tickets_ticket, tickets_category aur auth_user dikhayein. campusfix par Query Tool khol kar Demo/tables.sql ki queries ek ek select kar ke F5 dabayein. Password column display na karein. Demo/results.txt test database ka sample output hai.
-- VS Code PowerShell mein `git log --oneline` dikhayein. Python commands ke liye isi terminal mein pehle `$env:PGPASSWORD = [System.Net.NetworkCredential]::new('',(Read-Host -AsSecureString)).Password` se postgres password dein. Phir `.\.venv\Scripts\python.exe manage.py shell` mein queries.txt paste karein. exit() ke baad `.\.venv\Scripts\python.exe manage.py test` chalayein. Test database banane ki permission chahiye. Terminal close kar dein.
-- Submission ke liye original ZIP use karein. Run ke baad .venv ko dobara ZIP mein na daalein.
+### Ticket dashboard
 
-## Viva practice
+![CampusFix dashboard with ticket counts, search, filters and a priority chart](Demo/Tickets.png)
 
-| Sawal | Jawab |
-|---|---|
-| Request kahan jati hai? | helpdesk_project/urls.py app ko include karta hai. tickets/urls.py path ko view se milata hai. View ORM se data leta hai aur templates se HTML banti hai. |
-| Model aur migration? | tickets/models.py mein Python classes schema batati hain. makemigrations changes ki file banata hai. migrate usay PostgreSQL par apply karta hai. psycopg database driver hai. |
-| Foreign key? | Aik category ke bohat se tickets ho sakte hain. Ticket row category_id aur reporter_id rakhti hai. SQL JOIN in IDs ko names se milata hai. |
-| PROTECT aur CASCADE? | Used category delete nahi ho sakti. User delete karne par uske tickets bhi delete hote hain. |
-| ListView aur DetailView? | tickets/views.py mein ListView multiple rows newest first deta hai. DetailView pk se aik row leta hai. select_related category aur reporter ko saath fetch karta hai. |
-| Save kaise hota hai? | POST par tickets/forms.py ka clean_title trimmed title check karta hai. CreateView form_valid mein reporter request.user se set hota hai. get_absolute_url named route se detail page par le jata hai. |
-| Login aur permission mein farq? | LoginRequiredMixin anonymous visitor ko login bhejta hai. UserPassesTestMixin edit par owner ID check karta hai. Sirf link chhupana kafi nahi kyun ke URL manually bhi khul sakta hai. |
-| CSRF kyun? | Token Django ko forged form submissions reject karne mein help karta hai. Logout bhi POST hai. |
-| Templates kahan hain? | templates/base.html common navbar aur Bootstrap rakhta hai. Baqi pages extends se layout use karte hain. tickets/static/desk.css styling hai. |
-| ORM queries? | filter(priority="High") matching objects deta hai. category__name related table par condition hai. count() number deta hai. |
+Select **My tickets** to see your own reports. Search by title, category or reporter, or select a priority in the chart legend to filter the list. The chart always summarizes all tickets.
+
+### Login
+
+![CampusFix login page with username and password fields](Demo/Login.png)
+
+Django redirects visitors to the login page and returns them to the requested ticket after sign-in.
+
+## Run on Windows
+
+1. Install Python 3.12 and PostgreSQL. Start the local PostgreSQL server. The default connection uses the `postgres` role on port `5432`.
+2. Download and extract the project or clone this repository. In VS Code, open the folder containing `manage.py`.
+3. In the PowerShell terminal, run `.\START.cmd`. The launcher creates `.venv` and installs the packages in [requirements.txt](requirements.txt). The first run needs internet access.
+4. Enter the PostgreSQL password when prompted. The setup script creates the `campusfix` database if needed, applies migrations and prompts you to create a Django administrator on the first run. Use a dedicated lab database.
+5. Open [CampusFix](http://127.0.0.1:8000/) or [Django admin](http://127.0.0.1:8000/admin/). Keep the terminal open while using the application. Press Ctrl+C to stop the server.
+
+For a different PostgreSQL role or port, set `PGUSER` or `PGPORT` in the terminal before launching. The database role needs permission to create the database if it does not exist.
+
+## Try the demo
+
+On a fresh database, setup adds two categories, three sample tickets and two regular users. Both demo accounts use the local-only password `Lab!Desk8426`. Keep these accounts and development settings off public servers.
+
+1. Sign in as `student1` and select **+ New Ticket**. Enter a title shorter than five characters to see the validation message.
+2. Save a valid ticket. CampusFix assigns the signed-in user as the reporter and records the creation time.
+3. Open **Edit** and copy the edit URL. Sign out, then sign in as `staff1`.
+4. Open the same ticket. The Edit link is hidden. Visiting the copied edit URL returns **403 Forbidden**.
+
+## Project guide
+
+| Component | Responsibility |
+| --- | --- |
+| [Models](tickets/models.py) | Define categories and tickets. A category with tickets cannot be deleted. Deleting a reporter removes their tickets. |
+| [Views](tickets/views.py) | Use Django generic views to list, display, create and update tickets. Enforce login and ownership checks. |
+| [Forms](tickets/forms.py) | Validate titles and limit the fields a user can submit. |
+| [Templates](templates/) and [static files](tickets/static/) | Render the Bootstrap interface and implement search, priority filters and the chart in JavaScript. |
+| [Setup](setup_lab.py) | Connect to PostgreSQL through psycopg, run migrations and load sample records. |
+| [Tests](tickets/tests.py) | Check access restrictions, validation, ordering and database relationships. |
+
+## Inspect the database and run tests
+
+In pgAdmin, select **campusfix → Schemas → public → Tables**. Open `tickets_ticket` or `tickets_category` and choose **View/Edit Data → All Rows**. Run [tables.sql](Demo/tables.sql) in the campusfix Query Tool to display tickets with category names and reporter usernames.
+
+After setup, use a PowerShell terminal in the project folder. The following commands prompt for the database password, run the [ORM queries](queries.txt) and execute the Django tests. The test runner requires permission to create a temporary database.
+
+```powershell
+$env:PGPASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'PostgreSQL password' -AsSecureString)).Password
+Get-Content .\queries.txt | .\.venv\Scripts\python.exe manage.py shell
+.\.venv\Scripts\python.exe manage.py test
+Remove-Item Env:PGPASSWORD
+```
