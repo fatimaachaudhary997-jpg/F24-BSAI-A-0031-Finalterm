@@ -1,0 +1,17 @@
+CampusFix | Prompt Engineering
+Reconstructed prompts based on the project requirements.
+
+1. Project setup and models
+Help me build CampusFix with Django. Create a project named helpdesk_project and an app named tickets. Explain how the virtual environment works and how the Category and Ticket models are related. Show why a category with tickets needs PROTECT and why the reporter uses CASCADE.
+
+2. Database and admin panel
+Connect Django to PostgreSQL and set up the campusfix database. Apply the migrations and register the models in the admin panel. Add sample users, categories and tickets. Show how to see the tables in pgAdmin and use Django ORM to find high priority tickets and count tickets in one category.
+
+3. Frontend design and templates
+Design a dashboard using HTML, CSS, Bootstrap and JavaScript. Use a dark teal and light green theme. Add search, priority filters and a chart based on the tickets. Make the login, ticket detail and form pages easy to use on both phones and computers.
+
+4. Authentication and ticket management
+Use Django login and logout with generic class-based views. Check that each title has at least five characters and set the logged-in user as the reporter. Let everyone who is signed in read tickets. Only the reporter should be able to edit a ticket. Return a 403 error for other users.
+
+5. Testing and submission
+Test the project with two accounts and check that new tickets appear in PostgreSQL. Help me understand how to run the project from VS Code and explain each file during my viva. Keep the Git history, save the dependencies in requirements.txt and prepare the submission ZIP without the virtual environment.
