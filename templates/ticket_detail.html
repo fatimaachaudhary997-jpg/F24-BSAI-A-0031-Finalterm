@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel"><a href="{% url 'ticket_list' %}">← All tickets</a></div>
+<article class="mt-4 panel">
+  <span class="pill {{ ticket.priority }} float-end">{{ ticket.priority }}</span>
+  <small>{{ ticket.category }} · #{{ ticket.pk }}</small>
+  <h1>{{ ticket.title }}</h1>
+  {{ ticket.description|linebreaks }}
+  <hr>
+  Reported by <strong>{{ ticket.reporter.username }}</strong> on {{ ticket.created_at|date:"d M Y, H:i" }}
+  {% if user == ticket.reporter %}<a class="btn btn-dark ms-3" href="{% url "ticket_edit" ticket.pk %}">Edit</a>{% endif %}
+</article>
+{% endblock %}

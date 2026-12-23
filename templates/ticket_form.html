@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="panel">
+  <a href="{% url "ticket_list" %}">← All tickets</a>
+  <h1>{% if object %}Edit ticket{% else %}New ticket{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-dark px-4">Save</button>
+    <a class="ms-3" href="{% url 'ticket_list' %}">Cancel</a>
+  </form>
+</article>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <small>✦ &nbsp; CAMPUS IT HELP DESK</small>
+  <h1>Hi, {{ user.username }}<em>.</em></h1>
+  <p>What can we help you fix today?</p>
+  <a class="action" href="{% url 'ticket_create' %}">+ New Ticket</a>
+</section>
+<div class="stats">
+  <button data-mode="all"><i><svg><use href="#ticket"/></svg></i><span>Total tickets<strong>{{ ticket_list|length }}</strong></span></button>
+  <button data-mode="high"><i class="red"><svg><use href="#flag"/></svg></i><span>High priority<strong id="highCount"></strong></span></button>
+  <button data-mode="mine"><i class="green"><svg><use href="#person"/></svg></i><span>My tickets<strong id="ownCount"></strong></span></button>
+</div>
+<div class="workspace"><section class="board">
+  <header><h2 id="heading">All tickets</h2>
+    <label class="search"><svg><use href="#search"/></svg><input type="search" placeholder="Search tickets" aria-label="Search tickets"></label>
+    <select aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+  </header>
+  {% for ticket in ticket_list %}
+  <div class="entry" data-priority="{{ ticket.priority }}" data-own="{% if ticket.reporter_id == user.pk %}mine{% endif %}">
+    <i {% if ticket.category.name == 'Network' %}class="green"{% endif %}><svg><use href="#{% if ticket.category.name == 'Network' or ticket.category.name == 'Hardware' %}{{ ticket.category }}{% else %}ticket{% endif %}"/></svg></i>
+    <div><div class="meta">#{{ ticket.pk }} · {{ ticket.category }}</div><h3><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h3></div>
+    <div class="by">{{ ticket.reporter.username }}<div class="meta">{{ ticket.created_at|date:"d M Y" }}</div></div>
+    <span class="pill {{ ticket.priority }}">{{ ticket.priority }}</span><span class="arrow">›</span>
+  </div>
+  {% empty %}<p class="p-4">No tickets yet.</p>{% endfor %}
+  <p id="empty" class="p-4" role="status" hidden>No matching tickets. <a href="{% url 'ticket_list' %}">Show all tickets</a></p>
+</section>
+<aside>
+  <h2>Priority breakdown</h2>
+  <div class="ring"><div><strong>{{ ticket_list|length }}</strong>Tickets</div></div>
+  <div class="legend">
+    <button data-level="High">High <b></b></button>
+    <button data-level="Medium">Medium <b></b></button>
+    <button data-level="Low">Low <b></b></button>
+  </div>
+</aside></div>
+<script src="{% static 'desk.js' %}?v=6"></script>
+{% endblock %}
