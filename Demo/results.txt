@@ -1,0 +1,27 @@
+ id |   name   
+----+----------
+  1 | Network
+  2 | Hardware
+(2 rows)
+
+ id | username | is_staff | is_superuser 
+----+----------+----------+--------------
+  1 | admin    | t        | t
+  2 | staff1   | f        | f
+  3 | student1 | f        | f
+(3 rows)
+
+ id |          title           |             description             | priority |          created_at           | category_id | reporter_id 
+----+--------------------------+-------------------------------------+----------+-------------------------------+-------------+-------------
+  3 | Projector offline in A12 | No HDMI signal during lectures.     | High     | 2026-12-22 20:26:22.063629-08 |           2 |           2
+  2 | Missing mouse in Lab 2   | PC 08 needs a replacement mouse.    | Low      | 2026-12-22 20:26:22.05407-08  |           2 |           3
+  1 | Slow Wi-Fi in library    | Pages time out on the second floor. | Medium   | 2026-12-22 20:26:22.045676-08 |           1 |           3
+(3 rows)
+
+ id |          title           | priority | category | reporter |          created_at           
+----+--------------------------+----------+----------+----------+-------------------------------
+  3 | Projector offline in A12 | High     | Hardware | staff1   | 2026-12-22 20:26:22.063629-08
+  2 | Missing mouse in Lab 2   | Low      | Hardware | student1 | 2026-12-22 20:26:22.05407-08
+  1 | Slow Wi-Fi in library    | Medium   | Network  | student1 | 2026-12-22 20:26:22.045676-08
+(3 rows)
+
