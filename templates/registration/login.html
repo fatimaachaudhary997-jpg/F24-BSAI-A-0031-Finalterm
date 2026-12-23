@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="login"><a class="brand" href="{% url "ticket_list" %}"><b>✦</b>CampusFix</a></div>
+<article>
+  <small>CAMPUS IT SUPPORT</small>
+  <h1>Log in</h1>
+  <p>Report a problem or check existing tickets.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-dark w-100 py-2">Log in</button>
+  </form>
+</article>
+{% endblock %}
